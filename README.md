@@ -98,6 +98,8 @@ UIMessage `parts`, provider wire formats, JavaScript objects containing dates/bi
 
 These are explicit application assertions, not detection of the SDK's internal execution phase. The kit does not resume anything. It does not insist on adjacency, on a request being the final message, or on chronological order. The SDK's continuation behavior also depends on its last tool message and current approval policy; a clean report cannot establish that a particular next SDK call will execute correctly.
 
+**After an interruption, approval is not a record of execution.** An approved call without a recorded result can pass `ready-to-resume`: no covered checkpoint rule failed. If the call could have changed something outside the app, check whether the change already happened before deciding to retry. If you cannot verify that outcome, the saved history cannot settle it. Use `after-tools` only when your app expected a terminal result for every covered, answered approval, including denials. This kit does not check external systems or make retries safe.
+
 Results in assistant content are allowed. A denial followed by `error-text` is allowed, as is an approval followed by `execution-denied`: the SDK may revalidate a decision against a newer policy. The kit does not infer whether a real-world action occurred from a result value.
 
 ## Findings and coverage
